@@ -1,0 +1,117 @@
+from django.conf import settings
+from rest_framework import generics
+from rest_framework.response import Response
+from rest_framework import status
+from .models import Applicant, Position, PositionPreference
+from .serializers import ApplicantSerializer
+
+
+class ApplicantListView(generics.ListAPIView):
+    queryset = Applicant.objects.all().order_by("-timestamp")
+    serializer_class = ApplicantSerializer
+
+
+class ApplicantDetailView(generics.RetrieveUpdateAPIView):
+    queryset = Applicant.objects.all()
+    serializer_class = ApplicantSerializer
+
+class ApplicantSyncView(generics.GenericAPIView):
+    serializer_class = ApplicantSerializer
+
+    def post(self, request):
+        sync_token = request.headers.get("X-Sync-Token")
+
+        if sync_token != settings.GOOGLE_SYNC_TOKEN:
+            return Response(
+        {"error": "Unauthorized."},
+        status=status.HTTP_401_UNAUTHORIZED,
+    )
+        data = request.data
+
+        email = str(data.get("email", "")).strip().lower()
+
+        if not email:
+            return Response(
+                {"error": "Email is required."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        applicant, created = Applicant.objects.update_or_create(
+            email=email,
+            defaults={
+                "timestamp": data.get("timestamp"),
+                "name": data.get("name", ""),
+                "phone_number": data.get("phone_number", ""),
+                "linkedin_url": data.get("linkedin_url", ""),
+                "department": data.get("department", ""),
+                "semester": data.get("semester", ""),
+                "college_roll_number": data.get("college_roll_number", ""),
+                "cv_url": data.get("cv_url", ""),
+                "criticism_feedback": data.get("criticism_feedback", ""),
+                "disagreement_approach": data.get("disagreement_approach", ""),
+                "personal_improvement": data.get("personal_improvement", ""),
+                "helping_team_member": data.get("helping_team_member", ""),
+                "assigned_role_response": data.get("assigned_role_response", ""),
+                "disagreement_with_director": data.get(
+                    "disagreement_with_director", ""
+                ),
+                "motivation": data.get("motivation", ""),
+                "relevant_experience": data.get("relevant_experience", ""),
+                "graphics_portfolio_url": data.get(
+                    "graphics_portfolio_url", ""
+                ),
+                "photography_portfolio_url": data.get(
+                    "photography_portfolio_url", ""
+                ),
+                "content_portfolio_url": data.get(
+                    "content_portfolio_url", ""
+                ),
+                "available_consistently": data.get(
+                    "available_consistently", ""
+                ),
+                "expected_impact": data.get("expected_impact", ""),
+                "improvement_suggestions": data.get(
+                    "improvement_suggestions", ""
+                ),
+                "questions_suggestions": data.get(
+                    "questions_suggestions", ""
+                ),
+            },
+        )
+
+        positions = data.get("positions", [])
+
+        PositionPreference.objects.filter(
+            applicant=applicant
+        ).delete()
+
+        for index, position_name in enumerate(positions, start=1):
+            position_name = str(position_name).strip()
+
+            if not position_name:
+                continue
+
+            position = Position.objects.filter(
+                name__iexact=position_name
+            ).first()
+
+            if position:
+                PositionPreference.objects.create(
+                    applicant=applicant,
+                    position=position,
+                    preference_order=index,
+                )
+
+        return Response(
+            {
+                "success": True,
+                "created": created,
+                "applicant_id": applicant.id,
+                "message": (
+                    "Applicant created successfully."
+                    if created
+                    else "Applicant updated successfully."
+                ),
+            },
+            status=status.HTTP_201_CREATED if created else status.HTTP_200_OK,
+        )

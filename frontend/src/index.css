@@ -1,0 +1,20 @@
+@import url("https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800;900&display=swap");
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Figtree", sans-serif;
+
+  --color-hult-pink: #EC2088;
+  --color-hult-purple: #8A2890;
+  --color-hult-navy: #292563;
+  --color-hult-black: #191919;
+  --color-hult-white: #FFFFFF;
+  --color-hult-red: #FB0000;
+  --color-hult-blue: #12B1E7;
+  --color-hult-yellow: #FDD40E;
+}
+
+body {
+  font-family: "Figtree", sans-serif;
+}
