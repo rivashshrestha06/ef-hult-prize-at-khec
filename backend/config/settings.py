@@ -37,6 +37,7 @@ DEBUG = os.getenv("DEBUG", "True") == "True"
 ALLOWED_HOSTS = [
     "localhost",
     "127.0.0.1",
+    "ef-hult-prize-at-khec-api.onrender.com",
 ]
 
 # Application definition
