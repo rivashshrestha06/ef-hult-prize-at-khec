@@ -1,4 +1,6 @@
+from datetime import datetime
 from django.conf import settings
+from django.utils import timezone
 from rest_framework import generics
 from rest_framework.response import Response
 from rest_framework import status
@@ -36,10 +38,45 @@ class ApplicantSyncView(generics.GenericAPIView):
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
+        timestamp = data.get("timestamp")
+
+        if not timestamp:
+            timestamp = timezone.now()
+        elif isinstance(timestamp, str):
+            timestamp = timestamp.strip()
+
+            parsed_timestamp = None
+
+            timestamp_formats = [
+                "%m/%d/%Y %H:%M:%S",
+                "%d/%m/%Y %H:%M:%S",
+                "%Y-%m-%d %H:%M:%S",
+                "%Y-%m-%dT%H:%M:%S.%fZ",
+                "%Y-%m-%dT%H:%M:%SZ",
+            ]
+
+            for timestamp_format in timestamp_formats:
+                try:
+                    parsed_timestamp = datetime.strptime(
+                        timestamp,
+                        timestamp_format
+                    )
+                    break
+                except ValueError:
+                    continue
+
+            if parsed_timestamp is None:
+                return Response(
+                    {"error": f"Invalid timestamp format: {timestamp}"},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+
+            timestamp = timezone.make_aware(parsed_timestamp)
+        
         applicant, created = Applicant.objects.update_or_create(
             email=email,
             defaults={
-                "timestamp": data.get("timestamp"),
+                "timestamp": timestamp,
                 "name": data.get("name", ""),
                 "phone_number": data.get("phone_number", ""),
                 "linkedin_url": data.get("linkedin_url", ""),
