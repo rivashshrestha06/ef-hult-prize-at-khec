@@ -37,6 +37,7 @@ DEBUG = os.getenv("DEBUG", "True") == "True"
 ALLOWED_HOSTS = [
     "localhost",
     "127.0.0.1",
+    "testserver",
     "ef-hult-prize-at-khec-api.onrender.com",
 ]
 
@@ -161,4 +162,15 @@ CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
     "https://ef-hult-prize-at-khec.vercel.app",
+]
+
+REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": (
+        "rest_framework_simplejwt.authentication.JWTAuthentication",
+    ),
+}
+
+AUTHENTICATION_BACKENDS = [
+    "applicants.authentication.EmailBackend",
+    "django.contrib.auth.backends.ModelBackend",
 ]

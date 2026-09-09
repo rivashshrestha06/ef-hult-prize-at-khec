@@ -1,7 +1,13 @@
 from rest_framework import serializers
-
 from .models import Applicant, Position, PositionPreference
+from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 
+class EmailTokenObtainPairSerializer(TokenObtainPairSerializer):
+    username_field = "email"
+
+    def validate(self, attrs):
+        attrs["username"] = attrs.get("email")
+        return super().validate(attrs)
 
 class PositionPreferenceSerializer(serializers.ModelSerializer):
     position_name = serializers.CharField(
