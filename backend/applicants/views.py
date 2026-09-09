@@ -1,3 +1,4 @@
+from rest_framework.permissions import IsAuthenticated
 import logging
 from datetime import datetime
 
@@ -15,11 +16,13 @@ logger = logging.getLogger(__name__)
 
 
 class ApplicantListView(generics.ListAPIView):
+    permission_classes = [IsAuthenticated]
     queryset = Applicant.objects.all().order_by("-timestamp")
     serializer_class = ApplicantSerializer
 
 
 class ApplicantDetailView(generics.RetrieveUpdateAPIView):
+    permission_classes = [IsAuthenticated]
     queryset = Applicant.objects.all()
     serializer_class = ApplicantSerializer
 
