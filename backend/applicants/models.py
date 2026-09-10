@@ -86,9 +86,21 @@ class PositionPreference(models.Model):
         blank=True,
     )
 
-    class Meta:
-        unique_together = ("applicant", "position")
-        ordering = ["preference_order"]
+class OCMember(models.Model):
+        applicant = models.ForeignKey(
+            Applicant,
+            on_delete=models.CASCADE,
+            related_name="oc_memberships",
+        )
+
+position = models.ForeignKey(
+        Position,
+        on_delete=models.CASCADE,
+        related_name="oc_members",
+    )
+
+class Meta:
+    unique_together = ("applicant", "position")
 
     def __str__(self):
         return f"{self.applicant.name} - {self.position.name}"

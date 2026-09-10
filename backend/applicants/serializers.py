@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Applicant, Position, PositionPreference
+from .models import Applicant, Position, PositionPreference, OCMember
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 
 class EmailTokenObtainPairSerializer(TokenObtainPairSerializer):
@@ -33,3 +33,36 @@ class ApplicantSerializer(serializers.ModelSerializer):
     class Meta:
         model = Applicant
         fields = "__all__"
+
+class PositionSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Position
+        fields = ["id", "name"]
+
+
+class OCMemberSerializer(serializers.ModelSerializer):
+    applicant_name = serializers.CharField(
+        source="applicant.name",
+        read_only=True,
+    )
+
+    applicant_email = serializers.EmailField(
+        source="applicant.email",
+        read_only=True,
+    )
+
+    position_name = serializers.CharField(
+        source="position.name",
+        read_only=True,
+    )
+
+    class Meta:
+        model = OCMember
+        fields = [
+            "id",
+            "applicant",
+            "applicant_name",
+            "applicant_email",
+            "position",
+            "position_name",
+        ]

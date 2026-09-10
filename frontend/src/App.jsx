@@ -7,11 +7,13 @@ import ApplicantFilters from "./components/ApplicantFilters"
 import ApplicantTable from "./components/ApplicantTable"
 import ApplicantPanel from "./components/ApplicantPanel"
 import LoginPage from "./components/LoginPage"
+import OrganizingCommittee from "./components/OrganizingCommittee"
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(
   Boolean(localStorage.getItem("access_token"))
   )
+  const [currentPage, setCurrentPage] = useState("dashboard")
   const [applicants, setApplicants] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState("")
@@ -161,6 +163,47 @@ function App() {
   )
 }
 
+  if (currentPage === "committee") {
+  return (
+    <div className="min-h-screen bg-white text-hult-black">
+      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+        <div className="absolute -right-40 -top-40 h-96 w-96 rounded-full bg-hult-pink/10 blur-3xl" />
+
+        <div className="absolute -left-40 top-1/3 h-96 w-96 rounded-full bg-hult-purple/10 blur-3xl" />
+      </div>
+
+      <Header onLogout={handleLogout} />
+
+      <main className="mx-auto max-w-7xl px-6 py-10 lg:px-8">
+
+        <div className="mb-10">
+          <button
+            onClick={() => setCurrentPage("dashboard")}
+            className="mb-6 text-sm font-semibold text-black/45 transition hover:text-hult-pink"
+          >
+            ← Back to Dashboard
+          </button>
+
+          <p className="mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-hult-pink">
+            Finalized Committee
+          </p>
+
+          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
+            Organizing Committee
+          </h1>
+
+          <p className="mt-3 max-w-2xl text-base text-black/50">
+            Manage the finalized Organizing Committee and assign members to
+            their respective positions.
+          </p>
+        </div>
+
+        <OrganizingCommittee />
+      </main>
+    </div>
+  )
+}
+
   return (
     <div className="min-h-screen bg-white text-hult-black">
 
@@ -179,19 +222,30 @@ function App() {
 
         {/* Heading */}
         <section className="mb-10">
-          <p className="mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-hult-pink">
-            Recruitment Dashboard
-          </p>
+  <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <p className="mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-hult-pink">
+        Recruitment Dashboard
+      </p>
 
-          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
-            Organizing Committee
-          </h1>
+      <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
+        Organizing Committee
+      </h1>
 
-          <p className="mt-3 max-w-2xl text-base text-black/50">
-            Review, evaluate, and manage applications for the Hult Prize at
-            Khwopa Engineering College.
-          </p>
-        </section>
+      <p className="mt-3 max-w-2xl text-base text-black/50">
+        Review, evaluate, and manage applications for the Hult Prize at
+        Khwopa Engineering College.
+      </p>
+    </div>
+
+    <button
+      onClick={() => setCurrentPage("committee")}
+      className="shrink-0 rounded-xl bg-hult-pink px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-hult-purple"
+    >
+      View Organizing Committee
+    </button>
+  </div>
+</section>
 
         {/* Statistics */}
         <section className="mb-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

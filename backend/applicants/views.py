@@ -8,8 +8,8 @@ from rest_framework import generics
 from rest_framework.response import Response
 from rest_framework import status
 
-from .models import Applicant, Position, PositionPreference
-from .serializers import ApplicantSerializer
+from .models import Applicant, Position, PositionPreference, OCMember
+from .serializers import ApplicantSerializer, PositionSerializer, OCMemberSerializer
 
 
 logger = logging.getLogger(__name__)
@@ -196,3 +196,23 @@ class ApplicantSyncView(generics.GenericAPIView):
                 else status.HTTP_200_OK
             ),
         )
+
+class PositionListView(generics.ListAPIView):
+    permission_classes = [IsAuthenticated]
+    queryset = Position.objects.all().order_by("id")
+    serializer_class = PositionSerializer
+
+
+class OCMemberListCreateView(generics.ListCreateAPIView):
+    permission_classes = [IsAuthenticated]
+    queryset = OCMember.objects.select_related(
+        "applicant",
+        "position",
+    ).all()
+    serializer_class = OCMemberSerializer
+
+
+class OCMemberDeleteView(generics.DestroyAPIView):
+    permission_classes = [IsAuthenticated]
+    queryset = OCMember.objects.all()
+    serializer_class = OCMemberSerializer
