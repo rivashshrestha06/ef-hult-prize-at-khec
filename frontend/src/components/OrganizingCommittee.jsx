@@ -7,6 +7,8 @@ function OrganizingCommittee() {
   const [applicants, setApplicants] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState("")
+  const [selectedApplicants, setSelectedApplicants] = useState({})
+  const [addingPosition, setAddingPosition] = useState(null)
 
   useEffect(() => {
     Promise.all([
@@ -38,6 +40,8 @@ function OrganizingCommittee() {
   const addMember = async (positionId, applicantId) => {
     if (!applicantId) return
 
+    setAddingPosition(positionId)
+
     try {
       const response = await api.post("oc-members/", {
         applicant: Number(applicantId),
@@ -50,6 +54,13 @@ function OrganizingCommittee() {
       ])
     } catch (error) {
       console.error("Error adding OC member:", error)
+    } finally {
+      setSelectedApplicants((current) => ({
+        ...current,
+        [positionId]: "",
+      }))
+
+      setAddingPosition(null)
     }
   }
 
@@ -64,6 +75,12 @@ function OrganizingCommittee() {
       console.error("Error removing OC member:", error)
     }
   }
+
+  const orderedPositions = [...positions].sort((a, b) => {
+    if (a.name === "Campus Director") return -1
+    if (b.name === "Campus Director") return 1
+    return a.id - b.id
+  })
 
   if (loading) {
     return (
@@ -85,7 +102,7 @@ function OrganizingCommittee() {
 
   return (
     <section className="space-y-4">
-      {positions.map((position) => {
+      {orderedPositions.map((position) => {
         const positionMembers = getMembersForPosition(position.id)
 
         return (
@@ -100,7 +117,11 @@ function OrganizingCommittee() {
                 </h2>
 
                 <div className="mt-3 flex flex-wrap gap-2">
-                  {positionMembers.length > 0 ? (
+                  {position.name === "Campus Director" ? (
+                    <span className="inline-flex items-center rounded-full bg-hult-pink/8 px-3 py-1.5 text-sm font-medium text-hult-black">
+                      Rivash Shrestha
+                    </span>
+                  ) : positionMembers.length > 0 ? (
                     positionMembers.map((member) => (
                       <span
                         key={member.id}
@@ -125,33 +146,44 @@ function OrganizingCommittee() {
                 </div>
               </div>
 
-              <select
-                defaultValue=""
-                onChange={(e) => {
-                  addMember(position.id, e.target.value)
-                  e.target.value = ""
-                }}
-                className="w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-sm outline-none transition focus:border-hult-pink focus:ring-4 focus:ring-hult-pink/10 lg:w-64"
-              >
-                <option value="">+ Add Member</option>
+              {position.name !== "Campus Director" && (
+                <select
+                  value={selectedApplicants[position.id] || ""}
+                  onChange={(e) => {
+                    const applicantId = e.target.value
 
-                {applicants
-                  .filter(
-                    (applicant) =>
-                      !positionMembers.some(
-                        (member) =>
-                          member.applicant === applicant.id
-                      )
-                  )
-                  .map((applicant) => (
-                    <option
-                      key={applicant.id}
-                      value={applicant.id}
-                    >
-                      {applicant.name}
-                    </option>
-                  ))}
-              </select>
+                    setSelectedApplicants((current) => ({
+                      ...current,
+                      [position.id]: applicantId,
+                    }))
+
+                    if (applicantId) {
+                      addMember(position.id, applicantId)
+                    }
+                  }}
+                  disabled={addingPosition === position.id}
+                  className="w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-sm outline-none transition focus:border-hult-pink focus:ring-4 focus:ring-hult-pink/10 disabled:cursor-not-allowed disabled:opacity-60 lg:w-64"
+                >
+                  <option value="">
+                    {addingPosition === position.id
+                      ? "Adding Member..."
+                      : "+ Add Member"}
+                  </option>
+
+                  {applicants
+                    .filter(
+                      (applicant) =>
+                        !positionMembers.some(
+                          (member) => member.applicant === applicant.id
+                        )
+                    )
+                    .map((applicant) => (
+                      <option key={applicant.id} value={applicant.id}>
+                        {applicant.name}
+                      </option>
+                    ))}
+                </select>
+              )}
             </div>
           </div>
         )

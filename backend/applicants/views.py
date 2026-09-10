@@ -205,10 +205,7 @@ class PositionListView(generics.ListAPIView):
 
 class OCMemberListCreateView(generics.ListCreateAPIView):
     permission_classes = [IsAuthenticated]
-    queryset = OCMember.objects.select_related(
-        "applicant",
-        "position",
-    ).all()
+    queryset = OCMember.objects.all()
     serializer_class = OCMemberSerializer
 
 
