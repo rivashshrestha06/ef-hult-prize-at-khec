@@ -1,7 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800;900&display=swap");
 
 @import "tailwindcss";
-
+@custom-variant dark (&:where(.dark, .dark *));
 @theme {
   --font-sans: "Figtree", sans-serif;
 
@@ -13,8 +13,38 @@
   --color-hult-red: #FB0000;
   --color-hult-blue: #12B1E7;
   --color-hult-yellow: #FDD40E;
+
+  --color-surface: #FFFFFF;
+  --color-surface-soft: #F7F7F8;
+  --color-border: #E5E5E7;
+  --color-text: #191919;
+  --color-text-muted: #6B6B72;
+}
+
+:root {
+  --app-bg: #FFFFFF;
+  --app-surface: #FFFFFF;
+  --app-surface-soft: #F7F7F8;
+  --app-border: #E5E5E7;
+  --app-text: #191919;
+  --app-text-muted: #6B6B72;
+}
+
+.dark {
+   --app-bg: #18191B;
+  --app-surface: #202226;
+  --app-surface-soft: #272A2F;
+  --app-border: #2B2F34;
+  --app-text: #F2F3F5;
+  --app-text-muted: #9A9EA6;
 }
 
 body {
   font-family: "Figtree", sans-serif;
+}
+
+body {
+  background-color: var(--app-bg);
+  color: var(--app-text);
+  transition: background-color 0.2s ease, color 0.2s ease;
 }

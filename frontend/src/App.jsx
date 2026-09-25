@@ -54,6 +54,10 @@ function App() {
     (applicant) => applicant.status === "shortlisted"
   ).length
 
+  const interviewedCount = applicants.filter(
+  (applicant) => applicant.status === "interviewed"
+  ).length
+
   const selectedCount = applicants.filter(
     (applicant) => applicant.status === "selected"
   ).length
@@ -165,7 +169,7 @@ function App() {
 
   if (currentPage === "committee") {
   return (
-    <div className="min-h-screen bg-white text-hult-black">
+    <div className="min-h-screen bg-white text-hult-black dark:bg-[#121212] dark:text-white">
       <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
         <div className="absolute -right-40 -top-40 h-96 w-96 rounded-full bg-hult-pink/10 blur-3xl" />
 
@@ -179,7 +183,7 @@ function App() {
         <div className="mb-10">
           <button
             onClick={() => setCurrentPage("dashboard")}
-            className="mb-6 text-sm font-semibold text-black/45 transition hover:text-hult-pink"
+            className="mb-6 text-sm font-semibold text-black/45 transition hover:text-hult-pink dark:text-white/50"
           >
             ← Back to Dashboard
           </button>
@@ -188,13 +192,12 @@ function App() {
             Finalized Committee
           </p>
 
-          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
+          <h1 className="text-4xl font-bold tracking-tight text-hult-black dark:text-white sm:text-5xl">
             Organizing Committee
           </h1>
 
-          <p className="mt-3 max-w-2xl text-base text-black/50">
-            Manage the finalized Organizing Committee and assign members to
-            their respective positions.
+          <p className="mt-3 max-w-2xl text-base text-black/50 dark:text-white/55">
+            Manage the finalized Organizing Committee and assign members to their respective positions.
           </p>
         </div>
 
@@ -205,7 +208,7 @@ function App() {
 }
 
   return (
-    <div className="min-h-screen bg-white text-hult-black">
+      <div className="min-h-screen bg-white text-hult-black dark:bg-[#121212] dark:text-white">
 
       {/* Ambient Background */}
       <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
@@ -232,7 +235,7 @@ function App() {
         Organizing Committee
       </h1>
 
-      <p className="mt-3 max-w-2xl text-base text-black/50">
+      <p className="mt-3 max-w-2xl text-base text-black/50 dark:text-white/55">
         Review, evaluate, and manage applications for the Hult Prize at
         Khwopa Engineering College.
       </p>
@@ -248,19 +251,19 @@ function App() {
 </section>
 
         {/* Statistics */}
-        <section className="mb-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <section className="mb-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
   {loading ? (
     <>
-      {[1, 2, 3, 4].map((card) => (
+      {[1, 2, 3, 4, 5].map((card) => (
         <div
           key={card}
-          className="relative overflow-hidden rounded-3xl border border-black/5 bg-white/70 p-6 shadow-[0_12px_40px_rgba(41,37,99,0.06)] backdrop-blur-xl"
+          className="relative overflow-hidden rounded-3xl border border-black/5 bg-white/70 p-6 shadow-[0_12px_40px_rgba(41,37,99,0.06)] backdrop-blur-xl dark:border-white/10 dark:bg-[#202226]"
         >
-          <div className="h-4 w-28 animate-pulse rounded-full bg-black/5" />
+          <div className="h-4 w-28 animate-pulse rounded-full bg-black/5 dark:bg-white/10" />
 
-          <div className="mt-3 h-9 w-16 animate-pulse rounded-xl bg-black/5" />
+          <div className="mt-3 h-9 w-16 animate-pulse rounded-xl bg-black/5 dark:bg-white/10"/>
 
-          <div className="mt-2 h-3 w-32 animate-pulse rounded-full bg-black/5" />
+          <div className="mt-2 h-3 w-32 animate-pulse rounded-full bg-black/5 dark:bg-white/10" />
         </div>
       ))}
     </>
@@ -271,7 +274,7 @@ function App() {
         value={applicants.length}
         description="Applications received"
         accent="bg-hult-pink"
-        valueColor="text-hult-black"
+        valueColor="text-hult-black dark:text-white"
       />
 
       <StatCard
@@ -288,6 +291,14 @@ function App() {
         description="Candidates shortlisted"
         accent="bg-hult-purple"
         valueColor="text-hult-purple"
+      />
+      
+      <StatCard
+        label="Interviewed"
+        value={interviewedCount}
+        description="Applicants interviewed"
+        accent="bg-hult-blue"
+        valueColor="text-hult-blue"
       />
 
       <StatCard
@@ -309,7 +320,7 @@ function App() {
               Applicants
             </h2>
 
-            <p className="mt-1 text-sm text-black/45">
+            <p className="mt-3 max-w-2xl text-base text-black/50 dark:text-white/55">
               Review applications and candidate information.
             </p>
           </div>
@@ -331,13 +342,13 @@ function App() {
             {/* Filter Summary */}
             <div className="mt-3 flex items-center justify-between px-1">
 
-              <p className="text-xs text-black/40">
+              <p className="text-xs text-black/40 dark:text-white/40">
                 Showing{" "}
-                <span className="font-semibold text-black/60">
+                <span className="font-semibold text-black/60 dark:text-white/70">
                   {filteredApplicants.length}
                 </span>{" "}
                 of{" "}
-                <span className="font-semibold text-black/60">
+                <span className="font-semibold text-black/60 dark:text-white/70">
                   {applicants.length}
                 </span>{" "}
                 applicants
@@ -360,10 +371,10 @@ function App() {
 
           {/* Applicant Table */}
           {loading ? (
-  <div className="overflow-hidden rounded-3xl border border-black/5 bg-white/70 shadow-[0_12px_40px_rgba(41,37,99,0.05)] backdrop-blur-xl">
+  <div className="overflow-hidden rounded-3xl border border-black/5 bg-white/70 shadow-[0_12px_40px_rgba(41,37,99,0.05)] backdrop-blur-xl dark:border-white/10 dark:bg-[#202226]">
     <div className="border-b border-black/5 px-6 py-5">
-      <div className="h-5 w-28 animate-pulse rounded-full bg-black/5" />
-      <div className="mt-2 h-3 w-72 animate-pulse rounded-full bg-black/5" />
+      <div className="h-5 w-28 animate-pulse rounded-full bg-black/5 dark:bg-white/10" />
+      <div className="mt-2 h-3 w-72 animate-pulse rounded-full bg-black/5 dark:bg-white/10" />
     </div>
 
     <div className="divide-y divide-black/5">
@@ -373,45 +384,45 @@ function App() {
           className="flex items-center gap-6 px-6 py-5"
         >
           <div className="flex-1">
-            <div className="h-4 w-32 animate-pulse rounded-full bg-black/5" />
-            <div className="mt-2 h-3 w-44 animate-pulse rounded-full bg-black/5" />
+            <div className="h-4 w-32 animate-pulse rounded-full bg-black/5 dark:bg-white/10" />
+            <div className="mt-2 h-3 w-44 animate-pulse rounded-full bg-black/5 dark:bg-white/10" />
           </div>
 
           <div className="hidden w-56 gap-2 md:flex">
-            <div className="h-6 w-24 animate-pulse rounded-full bg-black/5" />
-            <div className="h-6 w-20 animate-pulse rounded-full bg-black/5" />
+            <div className="h-6 w-24 animate-pulse rounded-full bg-black/5 dark:bg-white/10" />
+            <div className="h-6 w-20 animate-pulse rounded-full bg-black/5 dark:bg-white/10" />
           </div>
 
           <div className="hidden w-24 md:block">
-            <div className="h-3 w-16 animate-pulse rounded-full bg-black/5" />
+            <div className="h-3 w-16 animate-pulse rounded-full bg-black/5 dark:bg-white/10" />
           </div>
 
           <div className="hidden w-16 md:block">
-            <div className="h-3 w-10 animate-pulse rounded-full bg-black/5" />
+            <div className="h-3 w-10 animate-pulse rounded-full bg-black/5 dark:bg-white/10" />
           </div>
 
           <div className="w-20">
-            <div className="h-7 w-20 animate-pulse rounded-full bg-black/5" />
+            <div className="h-7 w-20 animate-pulse rounded-full bg-black/5 dark:bg-white/10" />
           </div>
 
           <div className="w-28">
-            <div className="h-8 w-28 animate-pulse rounded-xl bg-black/5" />
+            <div className="h-8 w-28 animate-pulse rounded-xl bg-black/5 dark:bg-white/10" />
           </div>
         </div>
       ))}
     </div>
   </div>
 ) : error ? (
-  <div className="rounded-3xl border border-hult-red/10 bg-white/70 p-10 text-center shadow-[0_12px_40px_rgba(41,37,99,0.05)] backdrop-blur-xl">
+  <div className="rounded-3xl border border-hult-red/10 bg-white/70 p-10 text-center shadow-[0_12px_40px_rgba(41,37,99,0.05)] backdrop-blur-xl dark:border-hult-red/20 dark:bg-[#202226]">
     <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-hult-red/10">
       <span className="text-xl text-hult-red">!</span>
     </div>
 
-    <h3 className="mt-4 text-base font-semibold text-hult-black">
+    <h3 className="mt-4 text-base font-semibold text-hult-black dark:text-white">
       Something went wrong
     </h3>
 
-    <p className="mx-auto mt-2 max-w-md text-sm text-black/45">
+    <p className="mx-auto mt-2 max-w-md text-sm text-black/45 dark:text-white/50">
       {error}
     </p>
 

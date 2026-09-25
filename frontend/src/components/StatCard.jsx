@@ -1,33 +1,3 @@
-// function StatCard({ label, value, description, accent, valueColor = "text-hult-black" }) {
-//   return (
-//     <div className="group relative overflow-hidden rounded-3xl border border-black/5 bg-white/70 p-6 shadow-[0_12px_40px_rgba(41,37,99,0.06)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_50px_rgba(41,37,99,0.10)]">
-      
-//       {/* Accent glow */}
-//       <div
-//         className={`absolute -right-10 -top-10 h-24 w-24 rounded-full opacity-20 blur-2xl ${accent}`}
-//       />
-
-//       <div className="relative">
-//         <p className="text-sm font-medium text-black/50">
-//           {label}
-//         </p>
-
-//         <p className={`mt-2 text-3xl font-bold tracking-tight ${valueColor}`}>
-//           {value}
-//         </p>
-
-//         {description && (
-//           <p className="mt-1 text-xs text-black/40">
-//             {description}
-//           </p>
-//         )}
-//       </div>
-//     </div>
-//   )
-// }
-
-// export default StatCard
-
 import { useEffect, useState } from "react"
 
 function StatCard({
@@ -70,7 +40,7 @@ function StatCard({
   }, [value])
 
   return (
-    <div className="group relative overflow-hidden rounded-3xl border border-black/5 bg-white/70 p-6 shadow-[0_12px_40px_rgba(41,37,99,0.06)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_50px_rgba(41,37,99,0.10)]">
+    <div className="group relative overflow-hidden rounded-3xl border border-black/5 bg-white/70 p-6 shadow-[0_12px_40px_rgba(41,37,99,0.06)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_50px_rgba(41,37,99,0.10)] dark:border-white/10 dark:bg-[#202226]">
 
       {/* Accent glow */}
       <div
@@ -78,7 +48,7 @@ function StatCard({
       />
 
       <div className="relative">
-        <p className="text-sm font-medium text-black/50">
+        <p className="text-sm font-medium text-black/50 dark:text-white/55">
           {label}
         </p>
 
@@ -87,7 +57,7 @@ function StatCard({
         </p>
 
         {description && (
-          <p className="mt-1 text-xs text-black/40">
+          <p className="mt-1 text-xs text-black/40 dark:text-white/40">
             {description}
           </p>
         )}
