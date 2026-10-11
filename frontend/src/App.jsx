@@ -8,6 +8,7 @@ import ApplicantTable from "./components/ApplicantTable"
 import ApplicantPanel from "./components/ApplicantPanel"
 import LoginPage from "./components/LoginPage"
 import OrganizingCommittee from "./components/OrganizingCommittee"
+// import GraphicsDesign from "./components/GraphicsDesign"
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(
@@ -103,7 +104,7 @@ function App() {
 
   return [...filtered].sort((a, b) => {
     if (sortBy === "newest") {
-      return new Date(b.timestamp) - new Date(a.timestamp)
+      return b.id - a.id
     }
 
     if (sortBy === "oldest") {
@@ -207,6 +208,33 @@ function App() {
   )
 }
 
+if (currentPage === "graphics") {
+  return (
+    <div className="min-h-screen bg-white text-hult-black dark:bg-[#121212] dark:text-white">
+      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+        <div className="absolute -right-40 -top-40 h-96 w-96 rounded-full bg-hult-pink/10 blur-3xl" />
+
+        <div className="absolute -left-40 top-1/3 h-96 w-96 rounded-full bg-hult-purple/10 blur-3xl" />
+      </div>
+
+      <Header onLogout={handleLogout} />
+
+      <main className="mx-auto max-w-7xl px-6 py-10 lg:px-8">
+        <div className="mb-10">
+          <button
+            onClick={() => setCurrentPage("dashboard")}
+            className="mb-6 text-sm font-semibold text-black/45 transition hover:text-hult-pink dark:text-white/50"
+          >
+            ← Back to Dashboard
+          </button>
+
+          <GraphicsDesign />
+        </div>
+      </main>
+    </div>
+  )
+}
+
   return (
       <div className="min-h-screen bg-white text-hult-black dark:bg-[#121212] dark:text-white">
 
@@ -247,6 +275,12 @@ function App() {
     >
       View Organizing Committee
     </button>
+     <button
+    onClick={() => setCurrentPage("graphics")}
+    className="rounded-xl border border-black/10 bg-white px-5 py-3 text-sm font-semibold text-hult-black shadow-sm transition hover:border-hult-pink/30 hover:bg-hult-pink/5 hover:text-hult-pink dark:border-white/10 dark:bg-[#202226] dark:text-white dark:hover:border-hult-pink/30 dark:hover:bg-hult-pink/10 dark:hover:text-hult-pink"
+  >
+    Graphics Design
+  </button>
   </div>
 </section>
 
