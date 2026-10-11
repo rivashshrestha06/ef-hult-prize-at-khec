@@ -8,8 +8,8 @@ from rest_framework import generics
 from rest_framework.response import Response
 from rest_framework import status
 
-from .models import Applicant, Position, PositionPreference, OCMember, GraphicsTask, GraphicsSubmission
-from .serializers import ApplicantSerializer, PositionSerializer, OCMemberSerializer, GraphicsTaskSerializer, GraphicsSubmissionSerializer
+from .models import Applicant, Position, PositionPreference, OCMember
+from .serializers import ApplicantSerializer, PositionSerializer, OCMemberSerializer
 
 
 logger = logging.getLogger(__name__)
@@ -214,27 +214,27 @@ class OCMemberDeleteView(generics.DestroyAPIView):
     queryset = OCMember.objects.all()
     serializer_class = OCMemberSerializer
 
-class GraphicsTaskListCreateView(generics.ListCreateAPIView):
-    permission_classes = [IsAuthenticated]
-    queryset = GraphicsTask.objects.all().order_by("-created_at")
-    serializer_class = GraphicsTaskSerializer
+# class GraphicsTaskListCreateView(generics.ListCreateAPIView):
+#     permission_classes = [IsAuthenticated]
+#     queryset = GraphicsTask.objects.all().order_by("-created_at")
+#     serializer_class = GraphicsTaskSerializer
 
-    def perform_create(self, serializer):
-        serializer.save(created_by=self.request.user)
+#     def perform_create(self, serializer):
+#         serializer.save(created_by=self.request.user)
 
-class GraphicsSubmissionListCreateView(generics.ListCreateAPIView):
-    permission_classes = [IsAuthenticated]
-    serializer_class = GraphicsSubmissionSerializer
+# class GraphicsSubmissionListCreateView(generics.ListCreateAPIView):
+#     permission_classes = [IsAuthenticated]
+#     serializer_class = GraphicsSubmissionSerializer
 
-    def get_queryset(self):
-        task_id = self.request.query_params.get("task")
+#     def get_queryset(self):
+#         task_id = self.request.query_params.get("task")
 
-        queryset = GraphicsSubmission.objects.all().order_by("-uploaded_at")
+#         queryset = GraphicsSubmission.objects.all().order_by("-uploaded_at")
 
-        if task_id:
-            queryset = queryset.filter(task_id=task_id)
+#         if task_id:
+#             queryset = queryset.filter(task_id=task_id)
 
-        return queryset
+#         return queryset
 
-    def perform_create(self, serializer):
-        serializer.save(uploaded_by=self.request.user)
+#     def perform_create(self, serializer):
+#         serializer.save(uploaded_by=self.request.user)
